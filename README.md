@@ -12,4 +12,4 @@ bun install
 GITHUB_TOKEN=$(gh auth token) bun run dev
 ```
 
-When this replaces `rkwap.github.io`: set `base` to `'/'` in `astro.config.mjs` and add `public/CNAME` with `ramit.in`.
+Live at https://ramit.in. The custom domain is set in the repo's Pages settings; `public/CNAME` mirrors it.
