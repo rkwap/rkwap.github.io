@@ -10,7 +10,7 @@ import hytShot from '../assets/hyt-shot.png';
 import ainaveLogo from '../assets/ainave-logo.png';
 import hytLogo from '../assets/hyt-logo.png';
 
-const [posts, contributions] = await Promise.all([getPosts(), getContributions()]);
+const [{ pinned, latest }, contributions] = await Promise.all([getPosts(), getContributions()]);
 
 const featured = [
   {
@@ -86,7 +86,7 @@ const nav = [
       </div>
     </section>
 
-    <section class="section about" id="about">
+    <section class="reveal section about" id="about">
       <div class="about-head">
         <p class="eyebrow">About</p>
         <h2 class="title">From a Nokia 6600 to my own products</h2>
@@ -98,7 +98,7 @@ const nav = [
       </div>
     </section>
 
-    <section class="section" id="approach">
+    <section class="reveal section" id="approach">
       <p class="eyebrow">Approach</p>
       <h2 class="title">How I Work</h2>
       <div class="grid-3">
@@ -112,7 +112,7 @@ const nav = [
       </div>
     </section>
 
-    <section class="section" id="work">
+    <section class="reveal section" id="work">
       <p class="eyebrow">Work</p>
       <h2 class="title">Where I've Worked</h2>
       <div class="timeline">
@@ -121,7 +121,7 @@ const nav = [
             <span class:list={['node', { now: job.current }]} aria-hidden="true"></span>
             <span class="row-date">{job.dates}</span>
             <div class="row-body">
-              <h3>{job.title} <span>@ {job.org}</span></h3>
+              <h3>{job.title} <a href={job.url} target="_blank" rel="noopener">@ {job.org} <span class="arrow">↗</span></a></h3>
               {job.points.map((point) => <p>{point}</p>)}
             </div>
           </div>
@@ -130,7 +130,7 @@ const nav = [
       <p class="earlier">Earlier: B.E. Electronics and Communication, Thapar Institute, 2017 - 2021 · Joint Secretary, Creative Computing Society</p>
     </section>
 
-    <section class="section" id="skills">
+    <section class="reveal section" id="skills">
       <p class="eyebrow">Skills</p>
       <h2 class="title">Technologies I Work With</h2>
       <div class="skills">
@@ -143,7 +143,7 @@ const nav = [
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="reveal section" id="projects">
       <p class="eyebrow">Projects</p>
       <h2 class="title">Things I've Built</h2>
       <div class="featured">
@@ -173,19 +173,22 @@ const nav = [
       </div>
       <p class="sublabel">Also built</p>
       <div class="list">
-        {sideProjects.map((p) => (
-          <a href={p.url} target="_blank" rel="noopener">
-            <span class="item-text">
-              <span class="item-name">{p.name} <span class="green">↗</span></span>
-              <span class="item-desc">{p.desc}</span>
-            </span>
-            <span class="meta">{p.tech}</span>
-          </a>
-        ))}
+        {sideProjects.map((p) => {
+          const Tag = p.url ? 'a' : 'div';
+          return (
+            <Tag class="item" href={p.url} target={p.url && '_blank'} rel={p.url && 'noopener'}>
+              <span class="item-text">
+                <span class="item-name">{p.name} {p.url && <span class="green">↗</span>}</span>
+                <span class="item-desc">{p.desc}</span>
+              </span>
+              <span class="meta">{p.tech}</span>
+            </Tag>
+          );
+        })}
       </div>
     </section>
 
-    <section class="section" id="oss">
+    <section class="reveal section" id="oss">
       <p class="eyebrow">Open Source</p>
       <h2 class="title tight">Open Source Contributions</h2>
       <p class="lede">Built because I needed them, then open-sourced.</p>
@@ -224,7 +227,7 @@ const nav = [
       <a class="more" href={site.links.github} target="_blank" rel="noopener">More on GitHub ↗</a>
     </section>
 
-    <section class="section" id="research">
+    <section class="reveal section" id="research">
       <p class="eyebrow">Research</p>
       <h2 class="title">Publications</h2>
       <div class="pub">
@@ -244,12 +247,20 @@ const nav = [
       </div>
     </section>
 
-    <section class="section" id="writing">
+    <section class="reveal section" id="writing">
       <p class="eyebrow">Writing</p>
       <h2 class="title tight">Notes From Building</h2>
       <p class="lede" style="margin-bottom: 24px">Long reads from the AINave blog, mostly on building with AI agents.</p>
+      {pinned.map((post) => (
+        <a class="card lift pinned" href={post.url} target="_blank" rel="noopener">
+          <span class="pin">Pinned</span>
+          <h3>{post.title}</h3>
+          {post.summary && <p>{post.summary}</p>}
+          <span class="pinned-foot"><span>{post.date}</span><span class="green">Read the post ↗</span></span>
+        </a>
+      ))}
       <div class="posts">
-        {posts.map((post) => (
+        {latest.map((post) => (
           <a href={post.url} target="_blank" rel="noopener">
             <span class="row-date">{post.date}</span>
             <span class="row-body">{post.title} <span class="green">↗</span></span>
@@ -259,7 +270,7 @@ const nav = [
       <a class="more" href={site.blog.url} target="_blank" rel="noopener">All posts ↗</a>
     </section>
 
-    <section class="section contact" id="contact">
+    <section class="reveal section contact" id="contact">
       <p class="eyebrow">What's Next?</p>
       <h2>Get In Touch</h2>
       <p>Need someone who can take a product from idea to launch, code and distribution included? I'm open to advisory roles and collaborations.</p>

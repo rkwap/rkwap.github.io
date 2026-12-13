@@ -12,7 +12,13 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/ramitkoul',
     x: 'https://x.com/RAMITKOUL',
   },
-  blog: { url: 'https://ainave.com/blog', rss: 'https://ainave.com/blog/rss.xml', count: 4 },
+  blog: {
+    url: 'https://ainave.com/blog',
+    rss: 'https://ainave.com/blog/rss.xml',
+    count: 4,
+    // Shown first, in its own card. Match by URL.
+    pinned: ['https://ainave.com/blog/rails-to-rust-migration-with-claude-code'],
+  },
 };
 
 export const principles = [
@@ -34,7 +40,7 @@ export const jobs = [
   {
     dates: 'February 2024 - Present',
     title: 'Founder',
-    org: 'AINave',
+    org: 'AINave', url: 'https://ainave.com',
     current: true,
     points: [
       'Built it as a side project in June 2023 and went full-time in February 2024. I run product, code, infra, SEO and revenue alone, with AI agents.',
@@ -45,7 +51,7 @@ export const jobs = [
   {
     dates: 'January 2025 - Present',
     title: 'Co-founder & CTO',
-    org: 'HuntYourTribe',
+    org: 'HuntYourTribe', url: 'https://huntyourtribe.com',
     current: true,
     points: [
       'Took the product from a job feed to a profile builder to a full ATS with pipelines, roles and collaboration.',
@@ -56,7 +62,7 @@ export const jobs = [
   {
     dates: 'January 2023 - June 2024',
     title: 'Software Engineer II',
-    org: 'Scaler',
+    org: 'Scaler', url: 'https://www.scaler.com',
     points: [
       'Built hybrid video streaming for Scaler Topics that cut costs by 90%, from $10K to $1K a year.',
       'Built Cue Cards and Digital Goodies in Drona, raising mentee session time by 20%.',
@@ -66,7 +72,7 @@ export const jobs = [
   {
     dates: 'July 2021 - December 2022',
     title: 'Software Engineer',
-    org: 'Scaler',
+    org: 'Scaler', url: 'https://www.scaler.com',
     points: [
       'Helped build Scaler Topics from scratch. It grew to 3M+ monthly users.',
       'Built a sitemap generator that grew organic traffic 5x.',
@@ -75,7 +81,7 @@ export const jobs = [
   {
     dates: 'January - July 2021',
     title: 'Business Technology Intern',
-    org: 'ZS Associates',
+    org: 'ZS Associates', url: 'https://www.zs.com',
     points: ['Built performance review and contest design systems for two pharma clients.'],
   },
 ];
@@ -90,9 +96,9 @@ export const skills = [
   { name: 'Growth', items: ['SEO', 'Search Console', 'PostHog', 'Metabase'] },
 ];
 
-export const sideProjects = [
-  { name: 'Loadline', desc: 'Activity Monitor, reimagined for macOS', tech: 'Swift', url: 'https://github.com/rkwap/loadline' },
-  { name: 'Diffchecker', desc: 'Compare two texts and see what changed', tech: 'Next.js', url: 'https://diffchecker-chi.vercel.app' },
+export const sideProjects: { name: string; desc: string; tech: string; url?: string }[] = [
+  { name: 'Loadline', desc: 'Activity Monitor, reimagined for macOS', tech: 'Swift' },
+  { name: 'Diffchecker', desc: 'Compare two texts and see what changed', tech: 'Next.js', url: 'https://diffchecker.net' },
   { name: 'clipsync', desc: 'One clipboard across my Linux box and Mac', tech: 'Rust', url: 'https://github.com/rkwap/clipsync' },
   { name: 'Capstone Management Portal', desc: 'Digitised capstone evaluation for TIET’s CSE department, 800+ users a semester', tech: 'Flask · MySQL', url: 'https://github.com/rkwap/Capstone_Portal_Showcase' },
   { name: 'TIET Publications', desc: 'A database and site for TIET’s publications, 1500+ users a month', tech: 'PHP · MySQL', url: 'https://github.com/rkwap/TIET_Publications_Showcase' },
@@ -119,8 +125,8 @@ export const publication = {
 };
 
 // Used only if the AINave RSS feed can't be reached at build time.
-export const fallbackPosts = [
-  { date: 'Dec 12, 2026', title: 'How I moved AINave from Rails to Rust with Claude Code in 9 days', url: 'https://ainave.com/blog/rails-to-rust-migration-with-claude-code' },
+export const fallbackPosts: { date: string; title: string; url: string; summary?: string }[] = [
+  { date: 'Dec 12, 2026', title: 'How I moved AINave from Rails to Rust with Claude Code in 9 days', url: 'https://ainave.com/blog/rails-to-rust-migration-with-claude-code', summary: 'How I moved AINave’s backend from Rails to Rust in 9 days with Claude Code: the method, what the AI got wrong, and the production numbers.' },
   { date: 'Nov 28, 2026', title: 'Agent memory: we traced one fact through the code of 5 memory systems', url: 'https://ainave.com/blog/agent-memory' },
   { date: 'Nov 26, 2026', title: 'Claude Code permission modes: what each one lets the agent do', url: 'https://ainave.com/blog/claude-code-permission-modes' },
   { date: 'Nov 24, 2026', title: 'What is an agent harness? We read the source code of 5 to find out', url: 'https://ainave.com/blog/what-is-an-agent-harness' },
