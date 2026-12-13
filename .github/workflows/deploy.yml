@@ -19,8 +19,8 @@ concurrency:
 
 jobs:
   build:
-    # Same instabox CI boxes as ainave-frontend: a fresh box per job, deleted when it ends.
-    runs-on: instabox-medium
+    # Self-hosted runner on the same contabo box as ainave-backend's CI (contabo-jw-rkwap-new).
+    runs-on: [self-hosted, ci-build]
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
