@@ -39,11 +39,11 @@ const featured = [
 
 const nav = [
   ['about', 'About'],
+  ['writing', 'Writing'],
   ['work', 'Work'],
   ['projects', 'Projects'],
   ['oss', 'Open Source'],
   ['research', 'Research'],
-  ['writing', 'Writing'],
 ];
 ---
 
@@ -98,6 +98,29 @@ const nav = [
         <p>After 3 years as an engineer at Scaler, I left in June 2024 to build my own products. I was a good engineer and a beginner at everything else. That year a Google penalty took AINave's search traffic to almost zero, and I started learning the business side: distribution, pricing and what people will actually pay for.</p>
         <p>Today I work like a small team. I make the decisions that are hard to undo and treat AI agents as engineers who write the code. AINave's move from Rails to Rust took 9 days this way, on the same servers.</p>
       </div>
+    </section>
+
+    <section class="reveal section" id="writing">
+      <p class="eyebrow">Writing</p>
+      <h2 class="title tight">Notes From Building</h2>
+      <p class="lede" style="margin-bottom: 24px">Long reads from the AINave blog, mostly on building with AI agents.</p>
+      {pinned.map((post) => (
+        <a class="card lift pinned" href={post.url} target="_blank" rel="noopener">
+          <span class="pin">Pinned</span>
+          <h3>{post.title}</h3>
+          {post.summary && <p>{post.summary}</p>}
+          <span class="pinned-foot"><span>{post.date}</span><span class="green">Read the post ↗</span></span>
+        </a>
+      ))}
+      <div class="posts">
+        {latest.map((post) => (
+          <a href={post.url} target="_blank" rel="noopener">
+            <span class="row-date">{post.date}</span>
+            <span class="row-body">{post.title} <span class="green">↗</span></span>
+          </a>
+        ))}
+      </div>
+      <a class="more" href={site.blog.url} target="_blank" rel="noopener">All posts ↗</a>
     </section>
 
     <section class="reveal section" id="approach">
@@ -247,29 +270,6 @@ const nav = [
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="reveal section" id="writing">
-      <p class="eyebrow">Writing</p>
-      <h2 class="title tight">Notes From Building</h2>
-      <p class="lede" style="margin-bottom: 24px">Long reads from the AINave blog, mostly on building with AI agents.</p>
-      {pinned.map((post) => (
-        <a class="card lift pinned" href={post.url} target="_blank" rel="noopener">
-          <span class="pin">Pinned</span>
-          <h3>{post.title}</h3>
-          {post.summary && <p>{post.summary}</p>}
-          <span class="pinned-foot"><span>{post.date}</span><span class="green">Read the post ↗</span></span>
-        </a>
-      ))}
-      <div class="posts">
-        {latest.map((post) => (
-          <a href={post.url} target="_blank" rel="noopener">
-            <span class="row-date">{post.date}</span>
-            <span class="row-body">{post.title} <span class="green">↗</span></span>
-          </a>
-        ))}
-      </div>
-      <a class="more" href={site.blog.url} target="_blank" rel="noopener">All posts ↗</a>
     </section>
 
     <section class="reveal section contact" id="contact">
