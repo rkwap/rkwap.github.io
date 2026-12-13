@@ -3,8 +3,8 @@
   --navy: #0a192f;
   --light-navy: #112240;
   --lightest-navy: #233554;
-  --slate: #8892b0;
-  --light-slate: #a8b2d1;
+  --slate: #a0aac8;
+  --light-slate: #b8c1dc;
   --lightest-slate: #ccd6f6;
   --green: #64ffda;
   --green-tint: rgba(100, 255, 218, 0.1);
@@ -38,6 +38,8 @@ h1, h2, h3, p { margin: 0; }
 .header { position: sticky; top: 0; z-index: 10; transition: transform 0.45s var(--ease), background 0.35s var(--ease), box-shadow 0.35s var(--ease); }
 .header.scrolled { background: rgba(2, 12, 27, 0.97); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--light-navy); }
 .header.hidden { transform: translateY(-100%); }
+/* Keep the header on screen while a keyboard user tabs through the nav. */
+.header:focus-within { transform: none; }
 .header-inner { display: flex; padding-top: 16px; padding-bottom: 16px; }
 .nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 14px; }
 .nav a { position: relative; color: var(--light-slate); padding: 10px 0; }
@@ -199,7 +201,8 @@ a.item:hover .item-name { color: var(--green); }
 .contact .btn { margin-top: 20px; padding: 18px 28px; }
 
 /* Motion */
-@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* Starts at 0.01, not 0: Chrome does not count opacity 0 as painted, so mobile never got a first paint. */
+@keyframes fade-up { from { opacity: 0.01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .hero-text > *, .hero-photo, .header-inner { animation: fade-up 0.9s var(--ease) both; }
 .header-inner { animation-duration: 0.6s; }
 .hero-text > :nth-child(1) { animation-delay: 0.05s; }

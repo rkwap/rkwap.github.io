@@ -43,7 +43,7 @@ export const jobs = [
     org: 'AINave', url: 'https://ainave.com',
     current: true,
     points: [
-      'Built it as a side project in June 2023 and went full-time in February 2024. I run product, code, infra, SEO and revenue alone, with AI agents.',
+      'Built it as a side project in June 2023 and went full-time in February 2024. I run product, code, infra, SEO and revenue alone.',
       'Moved the backend from Rails to Rust in 9 days. Average server time dropped from 32 ms to 10.3 ms on the same servers.',
       'Rebuilt the site in October 2026. Google traffic went from near zero back to 6K+ visitors a week.',
     ],
@@ -74,13 +74,13 @@ export const jobs = [
     title: 'Software Engineer',
     org: 'Scaler', url: 'https://www.scaler.com',
     points: [
-      'Helped build Scaler Topics from scratch. It grew to 3M+ monthly users.',
+      'Started out building Scaler Topics from scratch. It grew to 3M+ monthly users.',
       'Built a sitemap generator that grew organic traffic 5x.',
     ],
   },
   {
     dates: 'January - July 2021',
-    title: 'Business Technology Intern',
+    title: 'Business Technology Solutions Associate (Intern)',
     org: 'ZS Associates', url: 'https://www.zs.com',
     points: ['Built performance review and contest design systems for two pharma clients.'],
   },

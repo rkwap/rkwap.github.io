@@ -64,7 +64,7 @@ const nav = [
         <p class="tagline">Engineer turned founder.</p>
         <p class="intro">I build products end to end, from the database schema to pricing, SEO and the launch. 3 years at <span class="bright">Scaler</span> building Scaler Topics from scratch. Now I run <span class="green">AINave</span> on my own and <span class="green">HuntYourTribe</span> with a small team. I make the architecture calls, AI agents write most of the code.</p>
         <div class="actions">
-          <a class="btn" href="#contact">Get In Touch</a>
+          <a class="btn" href="#contact">Get in touch</a>
           <div class="socials">
             <a href={site.links.github} aria-label="GitHub" target="_blank" rel="noopener">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
@@ -95,14 +95,14 @@ const nav = [
       </div>
       <div class="about-body">
         <p>It started in 2008 with Java games on my dad's Nokia 6600. Then WML, HTML, PHP and Python, all self-taught. I studied electronics at Thapar and spent most of college writing code anyway.</p>
-        <p>After 3 years as an engineer at Scaler, I left in June 2024 to build my own products. I was a good engineer and a beginner at everything else. That year a Google penalty took AINave's search traffic to almost zero, and I started learning the business side: distribution, pricing and what people will actually pay for.</p>
-        <p>Today I work like a small team. I make the decisions that are hard to undo and treat AI agents as engineers who write the code. AINave's move from Rails to Rust took 9 days this way, on the same servers.</p>
+        <p>After 3 years as an engineer at Scaler, I left in June 2024 to build my own products. I was a good engineer and a beginner at everything else. That year a Google penalty took AINave's search traffic to almost zero, and I started learning the business side: distribution, pricing and what people will actually pay for. In October 2026 I rebuilt AINave with less noise, more focus on what users post and less AI-generated content. Google came back, from near zero to 6K+ visitors a week.</p>
+        <p>Today I do both, the engineering and the business. AINave's move from Rails to Rust took 9 days, on the same servers.</p>
       </div>
     </section>
 
     <section class="reveal section" id="writing">
       <p class="eyebrow">Writing</p>
-      <h2 class="title tight">Notes From Building</h2>
+      <h2 class="title tight">Notes from building</h2>
       <p class="lede" style="margin-bottom: 24px">Long reads from the AINave blog, mostly on building with AI agents.</p>
       {pinned.map((post) => (
         <a class="card lift pinned" href={post.url} target="_blank" rel="noopener">
@@ -125,7 +125,7 @@ const nav = [
 
     <section class="reveal section" id="approach">
       <p class="eyebrow">Approach</p>
-      <h2 class="title">How I Work</h2>
+      <h2 class="title">How I work</h2>
       <div class="grid-3">
         {principles.map((p, i) => (
           <div class="card principle">
@@ -139,7 +139,7 @@ const nav = [
 
     <section class="reveal section" id="work">
       <p class="eyebrow">Work</p>
-      <h2 class="title">Where I've Worked</h2>
+      <h2 class="title">Where I've worked</h2>
       <div class="timeline">
         {jobs.map((job) => (
           <div class="job">
@@ -157,7 +157,7 @@ const nav = [
 
     <section class="reveal section" id="skills">
       <p class="eyebrow">Skills</p>
-      <h2 class="title">Technologies I Work With</h2>
+      <h2 class="title">Technologies I work with</h2>
       <div class="skills">
         {skills.map((group) => (
           <div>
@@ -170,7 +170,7 @@ const nav = [
 
     <section class="reveal section" id="projects">
       <p class="eyebrow">Projects</p>
-      <h2 class="title">Things I've Built</h2>
+      <h2 class="title">Things I've built</h2>
       <div class="featured">
         {featured.map((p) => (
           <article class="card lift project">
@@ -215,7 +215,7 @@ const nav = [
 
     <section class="reveal section" id="oss">
       <p class="eyebrow">Open Source</p>
-      <h2 class="title tight">Open Source Contributions</h2>
+      <h2 class="title tight">Open source contributions</h2>
       <p class="lede">Built because I needed them, then open-sourced.</p>
       {contributions && (
         <div class="card heatmap">
@@ -274,7 +274,7 @@ const nav = [
 
     <section class="reveal section contact" id="contact">
       <p class="eyebrow">What's Next?</p>
-      <h2>Get In Touch</h2>
+      <h2>Get in touch</h2>
       <p>Need someone who can take a product from idea to launch, code and distribution included? I'm open to advisory roles and collaborations.</p>
       <a class="btn" href={`mailto:${site.email}`}>Say Hello</a>
     </section>
