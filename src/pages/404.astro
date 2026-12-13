@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+
+const home = import.meta.env.BASE_URL;
+---
+
+<Base title="Page not found · Ramit Koul" noindex>
+  <main class="wrap notfound">
+    <p class="eyebrow">404</p>
+    <h1>This page doesn't exist.</h1>
+    <p>The link may be old, or the page moved.</p>
+    <a class="btn" href={home}>Back to home</a>
+  </main>
+</Base>

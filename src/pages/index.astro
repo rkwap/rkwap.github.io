@@ -48,10 +48,12 @@ const nav = [
 ---
 
 <Base>
-  <header class="wrap header">
-    <nav class="nav" aria-label="Sections">
-      {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-    </nav>
+  <header class="header" id="header">
+    <div class="wrap header-inner">
+      <nav class="nav" aria-label="Sections">
+        {nav.map(([id, label]) => <a href={`#${id}`} data-section={id}>{label}</a>)}
+      </nav>
+    </div>
   </header>
 
   <main class="wrap">
@@ -277,4 +279,26 @@ const nav = [
       <a class="btn" href={`mailto:${site.email}`}>Say Hello</a>
     </section>
   </main>
+  <script is:inline>
+    // Sticky header: hides while scrolling down, comes back on scroll up.
+    const header = document.getElementById('header');
+    let lastY = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      header.classList.toggle('scrolled', y > 20);
+      header.classList.toggle('hidden', y > 120 && y > lastY);
+      lastY = y;
+    }, { passive: true });
+
+    // Highlight the nav link of the section in view.
+    const links = [...document.querySelectorAll('.nav a[data-section]')];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle('active', a.dataset.section === e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    // Watch every section, so sections without a nav link (like Approach) clear the highlight.
+    document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+  </script>
 </Base>

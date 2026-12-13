@@ -1,10 +1,29 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import { site } from '../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(`${base}/`, Astro.site).href;
 const ogImage = new URL(`${base}/og.png`, Astro.site).href;
+const { title = site.title, noindex = false } = Astro.props;
+
+// Structured data so search engines and AI search know who this page is about.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: canonical,
+  image: ogImage,
+  jobTitle: 'Founder',
+  description: site.description,
+  worksFor: [
+    { '@type': 'Organization', name: 'AINave', url: 'https://ainave.com' },
+    { '@type': 'Organization', name: 'HuntYourTribe', url: 'https://huntyourtribe.com' },
+  ],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Thapar Institute of Engineering and Technology' },
+  sameAs: Object.values(site.links),
+};
 ---
 
 <!doctype html>
@@ -12,9 +31,12 @@ const ogImage = new URL(`${base}/og.png`, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.title}</title>
+    <title>{title}</title>
     <meta name="description" content={site.description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="sitemap" href={`${base}/sitemap.xml`} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon-32x32.png`} />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <meta name="theme-color" content="#020c1b" />
@@ -33,12 +55,8 @@ const ogImage = new URL(`${base}/og.png`, Astro.site).href;
     <meta name="twitter:image" content={ogImage} />
 
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kalam&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 600 }]} />
+    <Font cssVariable="--font-kalam" />
   </head>
   <body>
     <slot />
