@@ -1,17 +1,269 @@
 ---
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site, principles, jobs, skills, sideProjects, openSource, publication } from '../data/site';
+import { getPosts } from '../lib/posts';
+import { getContributions } from '../lib/github';
+import portrait from '../assets/ramit.jpg';
+import ainaveShot from '../assets/ainave-shot.jpg';
+import hytShot from '../assets/hyt-shot.png';
+import ainaveLogo from '../assets/ainave-logo.png';
+import hytLogo from '../assets/hyt-logo.png';
+
+const [posts, contributions] = await Promise.all([getPosts(), getContributions()]);
+
+const featured = [
+  {
+    name: 'AINave',
+    role: 'Founder · since 2023',
+    url: 'https://ainave.com',
+    host: 'ainave.com',
+    shot: ainaveShot,
+    logo: ainaveLogo,
+    lightLogo: false,
+    desc: 'The OS for AI builders. Discover new AI products, launch your own and read what is moving in AI. 250+ product launches a week.',
+    tech: 'Rust · Python · Astro · React · Vite · Postgres',
+  },
+  {
+    name: 'HuntYourTribe',
+    role: 'Co-founder & CTO · since 2025',
+    url: 'https://huntyourtribe.com',
+    host: 'huntyourtribe.com',
+    shot: hytShot,
+    logo: hytLogo,
+    lightLogo: true,
+    desc: 'Jobs from startup career pages, a page that shows your work, and a lightweight ATS.',
+    tech: 'Node.js · Next.js · Python',
+  },
+];
+
+const nav = [
+  ['about', 'About'],
+  ['work', 'Work'],
+  ['projects', 'Projects'],
+  ['oss', 'Open Source'],
+  ['research', 'Research'],
+  ['writing', 'Writing'],
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-		<link rel="icon" href={`${base}/favicon.ico`} />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base>
+  <header class="wrap header">
+    <nav class="nav" aria-label="Sections">
+      {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="namaste">नमस्ते, I'm</p>
+        <h1>Ramit Koul.</h1>
+        <p class="tagline">Engineer turned founder.</p>
+        <p class="intro">I build products end to end, from the database schema to pricing, SEO and the launch. 3 years at <span class="bright">Scaler</span> building Scaler Topics from scratch. Now I run <span class="green">AINave</span> on my own and <span class="green">HuntYourTribe</span> with a small team. I make the architecture calls, AI agents write most of the code.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Get In Touch</a>
+          <div class="socials">
+            <a href={site.links.github} aria-label="GitHub" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+            <a href={site.links.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href={site.links.x} aria-label="X" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="photo">
+          <div class="photo-inner">
+            <Image src={portrait} alt="Illustrated portrait of Ramit" width={560} height={560} loading="eager" />
+          </div>
+        </div>
+        <p class="status"><span class="dot"></span>Building AINave full-time</p>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-head">
+        <p class="eyebrow">About</p>
+        <h2 class="title">From a Nokia 6600 to my own products</h2>
+      </div>
+      <div class="about-body">
+        <p>It started in 2008 with Java games on my dad's Nokia 6600. Then WML, HTML, PHP and Python, all self-taught. I studied electronics at Thapar and spent most of college writing code anyway.</p>
+        <p>After 3 years as an engineer at Scaler, I left in June 2024 to build my own products. I was a good engineer and a beginner at everything else. That year a Google penalty took AINave's search traffic to almost zero, and I started learning the business side: distribution, pricing and what people will actually pay for.</p>
+        <p>Today I work like a small team. I make the decisions that are hard to undo and treat AI agents as engineers who write the code. AINave's move from Rails to Rust took 9 days this way, on the same servers.</p>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <p class="eyebrow">Approach</p>
+      <h2 class="title">How I Work</h2>
+      <div class="grid-3">
+        {principles.map((p, i) => (
+          <div class="card principle">
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <p class="eyebrow">Work</p>
+      <h2 class="title">Where I've Worked</h2>
+      <div class="timeline">
+        {jobs.map((job) => (
+          <div class="job">
+            <span class:list={['node', { now: job.current }]} aria-hidden="true"></span>
+            <span class="row-date">{job.dates}</span>
+            <div class="row-body">
+              <h3>{job.title} <span>@ {job.org}</span></h3>
+              {job.points.map((point) => <p>{point}</p>)}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="earlier">Earlier: B.E. Electronics and Communication, Thapar Institute, 2017 - 2021 · Joint Secretary, Creative Computing Society</p>
+    </section>
+
+    <section class="section" id="skills">
+      <p class="eyebrow">Skills</p>
+      <h2 class="title">Technologies I Work With</h2>
+      <div class="skills">
+        {skills.map((group) => (
+          <div>
+            <h3>{group.name}</h3>
+            <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <p class="eyebrow">Projects</p>
+      <h2 class="title">Things I've Built</h2>
+      <div class="featured">
+        {featured.map((p) => (
+          <article class="card lift project">
+            <a href={p.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <Image class="shot" src={p.shot} alt="" width={960} />
+            </a>
+            <div class="project-body">
+              <div class="project-head">
+                <div class:list={['logo', { light: p.lightLogo }]}>
+                  <Image src={p.logo} alt={`${p.name} logo`} width={84} height={84} />
+                </div>
+                <div>
+                  <h3>{p.name}</h3>
+                  <span class="role">{p.role}</span>
+                </div>
+              </div>
+              <p class="desc">{p.desc}</p>
+              <div class="project-foot">
+                <span class="meta">{p.tech}</span>
+                <a href={p.url} target="_blank" rel="noopener">{p.host} ↗</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="sublabel">Also built</p>
+      <div class="list">
+        {sideProjects.map((p) => (
+          <a href={p.url} target="_blank" rel="noopener">
+            <span class="item-text">
+              <span class="item-name">{p.name} <span class="green">↗</span></span>
+              <span class="item-desc">{p.desc}</span>
+            </span>
+            <span class="meta">{p.tech}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="oss">
+      <p class="eyebrow">Open Source</p>
+      <h2 class="title tight">Open Source Contributions</h2>
+      <p class="lede">Built because I needed them, then open-sourced.</p>
+      {contributions && (
+        <div class="card heatmap">
+          <div class="heatmap-head">
+            <p><span class="bright" style="font-weight: 600">{contributions.total.toLocaleString('en-US')}</span> contributions in the last 12 months</p>
+            <a href={site.links.github} target="_blank" rel="noopener">github.com/{site.github} ↗</a>
+          </div>
+          <div class="heatmap-scroll">
+            <div class="heatmap-grid" role="img" aria-label={`GitHub contribution heatmap: ${contributions.total} contributions in the last 12 months`}>
+              {contributions.weeks.map((week) => (
+                <div class="week">
+                  <span class="month">{week.month}</span>
+                  {week.days.map((level) => <span class:list={['cell', level && `l${level}`]}></span>)}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span>Less</span>
+            {[0, 1, 2, 3, 4].map((l) => <span class:list={['cell', l && `l${l}`]}></span>)}
+            <span>More</span>
+          </div>
+        </div>
+      )}
+      <div class="oss">
+        {openSource.map((o) => (
+          <a class="card" href={o.url} target="_blank" rel="noopener">
+            <h3>{o.name}</h3>
+            <p>{o.desc}</p>
+            <span class="meta">{o.lang} · {o.where}</span>
+          </a>
+        ))}
+      </div>
+      <a class="more" href={site.links.github} target="_blank" rel="noopener">More on GitHub ↗</a>
+    </section>
+
+    <section class="section" id="research">
+      <p class="eyebrow">Research</p>
+      <h2 class="title">Publications</h2>
+      <div class="pub">
+        <span class="row-date">{publication.meta}</span>
+        <div class="row-body">
+          <h3>{publication.title}</h3>
+          <p>{publication.summary}</p>
+          <div class="venues">
+            {publication.venues.map((v) => (
+              <a href={v.url} target="_blank" rel="noopener">
+                <span class="kind">{v.kind} ↗</span>
+                <span class="name">{v.name}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="writing">
+      <p class="eyebrow">Writing</p>
+      <h2 class="title tight">Notes From Building</h2>
+      <p class="lede" style="margin-bottom: 24px">Long reads from the AINave blog, mostly on building with AI agents.</p>
+      <div class="posts">
+        {posts.map((post) => (
+          <a href={post.url} target="_blank" rel="noopener">
+            <span class="row-date">{post.date}</span>
+            <span class="row-body">{post.title} <span class="green">↗</span></span>
+          </a>
+        ))}
+      </div>
+      <a class="more" href={site.blog.url} target="_blank" rel="noopener">All posts ↗</a>
+    </section>
+
+    <section class="section contact" id="contact">
+      <p class="eyebrow">What's Next?</p>
+      <h2>Get In Touch</h2>
+      <p>Need someone who can take a product from idea to launch, code and distribution included? I'm open to advisory roles and collaborations.</p>
+      <a class="btn" href={`mailto:${site.email}`}>Say Hello</a>
+    </section>
+  </main>
+</Base>

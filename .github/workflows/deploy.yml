@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild so new AINave posts and the GitHub heatmap stay current.
+  schedule:
+    - cron: '30 3 * * *'
 
 permissions:
   contents: read
@@ -16,10 +19,13 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Same instabox CI boxes as ainave-frontend: a fresh box per job, deleted when it ends.
+    runs-on: instabox-medium
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: build
