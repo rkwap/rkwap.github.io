@@ -8,8 +8,8 @@ Personal site of Ramit Koul, built with Astro and deployed to GitHub Pages.
 - The deploy workflow runs on every push to `main` and once a day, so new posts and the heatmap stay current.
 
 ```bash
-npm install
-GITHUB_TOKEN=$(gh auth token) npm run dev
+bun install
+GITHUB_TOKEN=$(gh auth token) bun run dev
 ```
 
 When this replaces `rkwap.github.io`: set `base` to `'/'` in `astro.config.mjs` and add `public/CNAME` with `ramit.in`.
